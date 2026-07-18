@@ -30,4 +30,6 @@ public interface SerieRepository extends JpaRepository<Serie, Long> {
        List<Episodio> topEpisodiosPorSerie(Serie serie);
        @Query("select e FROM Serie s JOIN s.episodios e WHERE s=:serie AND YEAR(e.dataLancamento)>= :anoLancamento")
        List<Episodio> episodioPorSerieEAno(Serie serie, int anoLancamento);
+
+       List<Serie> findTop5ByOrderByEpisodiosDataLancamentoDesc();
 }
