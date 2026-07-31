@@ -1,5 +1,6 @@
 package br.com.alura.demo.controller;
 
+import br.com.alura.demo.dto.EpisodioDTO;
 import br.com.alura.demo.dto.SerieDTO;
 import br.com.alura.demo.service.SerieService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,5 +33,16 @@ public class SerieController {
     public SerieDTO obterPorId (@PathVariable Long id){
         return serieService.obterPorId(id);
     }
-
+    @GetMapping("/{id}/temporadas/todas")
+    public List<EpisodioDTO> obterTodasTemporadas(@PathVariable Long id){
+        return serieService.obterTodasTemporadas(id);
+    }
+    @GetMapping("/{id}/temporadas/{numero}")
+    public List<EpisodioDTO> obterTemporadasPorNumero(@PathVariable Long id, @PathVariable Long numero){
+        return serieService.obterTemporadaPorNumero(id, numero);
+    }
+    @GetMapping("/categoria/{nomeGenero}")
+    public List<SerieDTO> obterSeriePorCategoria(@PathVariable String nomeGenero){
+        return serieService.obterSeriePorCategoria(nomeGenero);
+    }
 }
